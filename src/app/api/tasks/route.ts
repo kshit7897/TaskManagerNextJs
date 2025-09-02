@@ -49,8 +49,13 @@ export async function PATCH(req: Request) {
     // Only allow known fields to be updated
     const allowed = ["title", "completed"];
     const updates: Partial<Task> = {};
-    for (const key of Object.keys(patch)) {
-      if (allowed.includes(key)) (updates as any)[key as keyof Task] = (patch as any)[key as keyof Task];
+    // for (const key of Object.keys(patch)) {
+    //   if (allowed.includes(key)) (updates as any)[key as keyof Task] = (patch as any)[key as keyof Task];
+    // }
+    for (const key of Object.keys(patch) as (keyof Task)[]) {
+      if (allowed.includes(key)) {
+        updates[key] = patch[key]!;
+      }
     }
 
     tasks[idx] = { ...tasks[idx], ...updates };
