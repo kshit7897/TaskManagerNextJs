@@ -28,35 +28,35 @@ export default function Home() {
   const recentTasks = tasks.slice(-3).reverse();
 
   return (
-    <main className="min-h-screen bg-gray-100 flex items-center justify-center p-6">
-      <div className="max-w-4xl w-full bg-white rounded-2xl shadow-lg p-8">
+    <main className="min-h-screen bg-gradient-to-br from-blue-100 via-white to-blue-50 flex items-center justify-center p-6">
+      <div className="max-w-4xl w-full backdrop-blur-xl bg-white/80 rounded-3xl shadow-2xl p-8 transition hover:shadow-3xl">
         {/* Header */}
-        <h1 className="text-4xl font-bold text-gray-800 text-center mb-2">
+        <h1 className="text-4xl sm:text-5xl font-extrabold text-blue-700 text-center mb-2">
           📝 Task Manager
         </h1>
-        <p className="text-center text-gray-500 mb-8">
+        <p className="text-center text-gray-600 mb-10">
           Stay Organized, Stay Productive
         </p>
 
         {/* Stats Section */}
-        <div className="grid grid-cols-3 gap-6 mb-8">
-          <div className="bg-blue-100 rounded-xl p-4 text-center">
-            <h2 className="text-2xl font-bold text-blue-700">{total}</h2>
-            <p className="text-gray-600">Total Tasks</p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+          <div className="bg-gradient-to-tr from-blue-100 to-blue-200 rounded-2xl p-6 text-center shadow hover:shadow-lg transition transform hover:scale-[1.03]">
+            <h2 className="text-3xl font-extrabold text-blue-700">{total}</h2>
+            <p className="text-gray-700 font-medium">Total Tasks</p>
           </div>
-          <div className="bg-green-100 rounded-xl p-4 text-center">
-            <h2 className="text-2xl font-bold text-green-700">{completed}</h2>
-            <p className="text-gray-600">Completed</p>
+          <div className="bg-gradient-to-tr from-green-100 to-green-200 rounded-2xl p-6 text-center shadow hover:shadow-lg transition transform hover:scale-[1.03]">
+            <h2 className="text-3xl font-extrabold text-green-700">{completed}</h2>
+            <p className="text-gray-700 font-medium">Completed</p>
           </div>
-          <div className="bg-red-100 rounded-xl p-4 text-center">
-            <h2 className="text-2xl font-bold text-red-700">{pending}</h2>
-            <p className="text-gray-600">Pending</p>
+          <div className="bg-gradient-to-tr from-red-100 to-red-200 rounded-2xl p-6 text-center shadow hover:shadow-lg transition transform hover:scale-[1.03]">
+            <h2 className="text-3xl font-extrabold text-red-700">{pending}</h2>
+            <p className="text-gray-700 font-medium">Pending</p>
           </div>
         </div>
 
         {/* Recent Tasks */}
-        <div className="mb-8">
-          <h3 className="text-xl font-semibold mb-4 text-gray-700">
+        <div className="mb-10">
+          <h3 className="text-2xl font-semibold mb-4 text-gray-800">
             📌 Recent Tasks
           </h3>
           {recentTasks.length > 0 ? (
@@ -64,15 +64,15 @@ export default function Home() {
               {recentTasks.map((task) => (
                 <li
                   key={task.id}
-                  className="p-3 bg-gray-50 rounded-lg shadow-sm flex justify-between"
+                  className="p-4 bg-white/70 backdrop-blur-md rounded-xl shadow-sm flex justify-between items-center hover:shadow-md transition"
                 >
-                  <span>{task.title}</span>
+                  <span className="font-medium text-gray-800">{task.title}</span>
                   <span
-                    className={
+                    className={`px-3 py-1 rounded-full text-xs font-semibold ${
                       task.completed
-                        ? "text-green-600 font-medium"
-                        : "text-red-600 font-medium"
-                    }
+                        ? "bg-green-100 text-green-700"
+                        : "bg-red-100 text-red-700"
+                    }`}
                   >
                     {task.completed ? "Done" : "Pending"}
                   </span>
@@ -87,7 +87,7 @@ export default function Home() {
         {/* CTA Buttons */}
         <div className="flex justify-center">
           <Link href="/tasks">
-            <button className="px-6 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700">
+            <button className="px-8 py-3 bg-blue-600 text-white rounded-xl font-semibold shadow-lg hover:bg-blue-700 hover:shadow-xl transition transform hover:scale-105">
               View All Tasks
             </button>
           </Link>
