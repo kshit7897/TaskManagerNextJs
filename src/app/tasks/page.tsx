@@ -36,7 +36,7 @@ export default function TasksPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-start bg-gradient-to-br from-blue-100 via-white to-blue-50 p-6">
+    <div className="min-h-screen flex flex-col items-center justify-start bg-gradient-to-br from-blue-100 via-white to-blue-50 p-4 sm:p-6">
       <div className="w-full max-w-xl backdrop-blur-xl bg-white/80 shadow-2xl rounded-3xl p-6 transition hover:shadow-3xl">
         <h1 className="text-3xl font-extrabold text-blue-700 mb-6 text-center">
           My Tasks ✅
@@ -45,20 +45,20 @@ export default function TasksPage() {
         {/* Add Task Form */}
         <form
           onSubmit={handleAdd}
-          className="flex gap-3 mb-6 items-center sticky top-0 bg-white/50 backdrop-blur-md p-2 rounded-2xl shadow-sm"
+          className="flex flex-col sm:flex-row gap-3 mb-6 items-stretch sm:items-center sticky top-0 bg-white/50 backdrop-blur-md p-3 rounded-2xl shadow-sm"
         >
           <input
             type="text"
             value={newTask}
             onChange={(e) => setNewTask(e.target.value)}
             placeholder="Enter new task..."
-            className="flex-1 border border-gray-300 px-4 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="flex-1 border border-gray-300 px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition"
+            className="px-5 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition w-full sm:w-auto"
           >
-            Add
+            ➕ Add
           </button>
         </form>
 
